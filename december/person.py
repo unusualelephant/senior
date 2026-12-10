@@ -5,10 +5,10 @@
 
 
 questions = {
-    "A":"Favorite food?(out of the options):",
-    "B":"Favorite color?",
-    "C":"Favorite season?",
-    "D":"Star sign?",
+    "A":"Favorite music genre?",
+    "B":"Favorite hobby?",
+    "C":"Favorite show?",
+    "D":"Favorite color?",
     "E":"Favorite time of day?"
 }
     
@@ -18,38 +18,83 @@ questions = {
 
 # jax, pomni, ragatha, zooble, kinger, gangle, caine
 
+
 answers = {
-    "x":"a",
-    "y":"b",
-    "z":"c"
+    "A":
+    {
+    "a":"Rock/Metal",
+    "b":"Fan Songs",
+    "c":"R&B/Jazz"
+    },
+    "B":
+    {
+    "a":"Sewing and/or Crochet",
+    "b":"Painting and/or Drawing",
+    "c":"Writing and/or Reading"
+},
+    "C":
+    {
+    "a":"Fairy Tale",
+    "b":"The Amazing Digital Circus",
+    "c":"Other"
+},
+    "D":
+    {
+    "a":"Red",
+    "b":"Yellow",
+    "c":"Blue"
+},
+    "E":
+    {
+    "a":"Morning",
+    "b":"Afternoon",
+    "c":"Night"
+}
 }
 
-x = {
-    "a":"",
-    "b":"",
-    "c":""
-}
-y = {
-    "a":"",
-    "b":"",
-    "c":""
-}
-z = {
-    "a":"",
-    "b":"",
-    "c":""
+
+
+"""
+a = {
+    "a":"Rock/Metal",
+    "b":"Fan songs",
+    "c":"R&B/Jazz"
 }
 
+b = {
+    "a":"Sewing and/or Crochet",
+    "b":"Painting and/or Drawing",
+    "c":"Writing and/or Reading"
+}
 
-total = 0
+c = {
+    "a":"Fairy Tale",
+    "b":"The Amazing Digital Circus",
+    "c":"Other"
+}
+d = {
+    "a":"Red",
+    "b":"Yellow",
+    "c":"Blue"
+}
+e = {
+    "a":"Morning",
+    "b":"Afternoon",
+    "c":"Night"
+}
+"""
 
-answer = "".lower()
 
-while True:
-    answer = input(questions["A"] + " (a,b,c): ")
-    # until i think of another way to do this this is how im doing it..... sadly
+def quiz():    
+    total = 0
 
-    answer = input(questions["B"])
+    ctr = 0
+    
+    for x in answers.values():
+        print(x,end="\n")
+        answer = input("\nAnswer (a,b,c): ").lower()
+        ctr += 1
+
     if "a" in answer:
         total += 15
     elif "b" in answer:
@@ -57,10 +102,13 @@ while True:
     elif "c" in answer:
         total += 5
     else:
-        print("Oops..!")
-        break
-print("You quit!")
-print(total)
+        print("Try again!")
+
+    print("\nYour total is: " + str(total))
+
+quiz()
+# this is so broken
+
 
 
 
